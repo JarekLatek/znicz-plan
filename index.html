@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan treningów Znicz 2014</title>
+<link rel="icon" href="herb.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d0141b">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Znicz plan">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f0e);--ink:light-dark(#221513,#f8efe9);--soft:light-dark(#6b5a54,#c2aea6);--line:light-dark(#e9dfd6,#3f2a27);--panel:light-dark(#faf5ec,#271816);
+--red:#d0141b;--deep:#a50d14;--yel:#f9d800;--gold:#c3aa6b;
+--run:light-dark(#c2440a,#ff9355);--str:light-dark(#c4121a,#ff8078);--swim:light-dark(#17598a,#7cc0ee);--club:light-dark(#7d6200,#f9d800);--off:light-dark(#75653a,#d3bf8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.cd{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.05;margin:0}
+p,ul,ol{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+a,button,summary,input{outline-offset:2px}:focus-visible{outline:3px solid var(--swim)}
+.band{padding-inline:max(4vw,16px)}.in{max-width:1080px;margin-inline:auto}
+svg.i{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.3em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="run" viewBox="0 0 24 24"><path d="M2 13h4l3-8 5 14 3-8 1.5 2H22"/></symbol>
+<symbol id="str" viewBox="0 0 24 24"><path d="M7 6v12M4 9v6M17 6v12M20 9v6M7 12h10"/></symbol>
+<symbol id="swim" viewBox="0 0 24 24"><path d="M2 9c2.5-2.5 4.500-2.500 7 0s4.500 2.500 7 0 4-2.200 6-.6M2 16c2.500-2.500 4.500-2.500 7 0s4.500 2.500 7 0 4-2.200 6-.6"/></symbol>
+<symbol id="club" viewBox="0 0 24 24"><path d="M12 3 4.500 5.500V11c0 5 3 8 7.500 10 4.500-2 7.500-5 7.500-10V5.500z"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 2.500h5"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+</defs></svg>
+
+<style>
+header{background:var(--red);color:#fff;border-bottom:8px solid var(--yel);padding-block:20px 22px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.top img{width:84px;height:84px;padding:11px;background:#fff;border-radius:50%;flex:none}
+h1{font-size:clamp(32px,6vw,50px)}.top p{font-size:17px;margin-top:4px}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
+#cal button{position:relative;border:0;border-radius:6px;background:#fff;color:#221513;min-height:88px;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font:600 14px/1.2 "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+#cal b{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1}
+#cal .k{display:flex;align-items:center;gap:4px;margin-top:3px}
+#cal .run .k{color:#b93f08}#cal .str .k{color:#c4121a}#cal .swim .k{color:#17598a}#cal .club .k{color:#7d6200}
+#cal .off{background:var(--deep);color:#fff}
+#cal button[aria-selected=true]{background:var(--yel);color:#221513}
+#cal button[aria-selected=true] .k{color:#221513}
+#cal .now::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+#cal .now.off:not([aria-selected=true])::after{background:var(--yel)}
+#cal .done i{display:grid}#cal i{display:none;position:absolute;bottom:-5px;right:-4px;width:24px;height:24px;border-radius:50%;background:#221513;color:var(--yel);place-items:center;font-size:12px}
+#cal .rules{grid-column:span 3;background:transparent;color:#fff;border:2px solid #fff;justify-content:center;font-size:20px}
+#cal :focus-visible{outline-color:#fff}
+@media(max-width:560px){#cal .k{flex-direction:column;gap:0}#cal .k svg{width:20px;height:20px}#cal .now::after{top:4px;right:3px;width:7px;height:7px}.top img{width:72px;height:72px;padding:9px}}
+</style>
+<header class="band"><div class="in">
+<div class="top"><img src="herb.png" alt="Herb Znicza Pruszków"><div><h1>Plan na przerwę świąteczną</h1><p>Znicz Pruszków, rocznik 2014<br>21 grudnia – 7 stycznia</p></div></div>
+<div id="cal" role="tablist" aria-label="Dni planu"></div>
+</div></header>
+
+<style>
+main{padding-block:28px 40px}
+.day{display:grid;gap:8px 48px}
+@media(min-width:900px){.day{grid-template-columns:290px minmax(0,1fr)}.head{position:sticky;top:24px;align-self:start}}
+.head h2{font-size:clamp(34px,5vw,44px);margin:2px 0 10px;color:var(--c)}.head>p{max-width:60ch}
+.run{--c:var(--run)}.str{--c:var(--str)}.swim{--c:var(--swim)}.club{--c:var(--club)}.off{--c:var(--off)}
+.prog{margin-top:16px;font-weight:600}.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}.bar div{height:100%;background:var(--c);transition:width .25s}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{min-height:44px;padding:8px 14px;border:2px solid var(--line);background:transparent;border-radius:6px;font-weight:600;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--c,var(--gold))}
+.btn.main{background:var(--yel);border-color:var(--yel);color:#221513}
+h3{font-size:25px;margin:26px 0 4px}.day section>h3:first-child{margin-top:4px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row input{appearance:none;width:30px;height:30px;margin:7px 0;border:2px solid var(--gold);border-radius:6px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.row input:checked{background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23221513' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/22px no-repeat;border-color:var(--yel)}
+.row label{font-weight:600;font-size:18px;line-height:1.25;cursor:pointer;display:block}
+.dose{color:var(--soft)}.row.ok label{color:var(--soft);text-decoration:line-through}
+.act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.how{grid-column:2/-1}.how summary{cursor:pointer;padding:6px 0;color:var(--soft);font-weight:500;width:fit-content}.how ul{padding:0 0 6px 20px}
+.src{grid-column:2/-1;font-size:14px;color:var(--soft)}
+@media(max-width:560px){.row{grid-template-columns:38px minmax(0,1fr) auto}.act{flex-direction:column;align-items:stretch}}
+.note{background:var(--panel);border-radius:8px;padding:14px 18px;margin-top:22px}.note h3{margin:0 0 6px;font-size:21px}.note ul{padding-left:20px}
+.prof{display:flex;align-items:flex-end;gap:2px;height:130px;margin:12px 0 14px}
+.prof div{border-radius:3px 3px 0 0;background:var(--c)}.prof .w{background:var(--gold)}.prof .cur{background:var(--yel);outline:2px solid var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:2px 18px}.seg b{font-weight:600}.seg span{white-space:nowrap}
+.runtop{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin-top:26px}.runtop h3{margin:0}
+.rules2{display:grid;gap:12px 48px}@media(min-width:760px){.rules2{grid-template-columns:1fr 1fr}}
+.rules2 ul,.rules2 ol{padding-left:22px}.rules2 li{margin:5px 0}.big{font-size:clamp(34px,5vw,44px);color:var(--str)}
+</style>
+<main class="band"><div class="in" id="view" role="tabpanel" tabindex="-1"></div></main>
+
+<style>
+footer{background:var(--deep);color:#fff;padding-block:20px}footer p{max-width:70ch}
+body.t footer{padding-bottom:240px}
+#dock{position:fixed;inset:auto 0 0;background:var(--yel);color:#221513;padding-block:12px max(14px,env(safe-area-inset-bottom));border-top:6px solid #221513}
+#dock[hidden]{display:none}
+#dock .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 24px;align-items:center}
+#time{font-size:clamp(64px,13vw,96px);line-height:.95;font-variant-numeric:tabular-nums}
+#lab{font-size:clamp(24px,4vw,32px)}#sub{font-weight:500}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{min-height:48px;padding:8px 16px;border-radius:6px;border:2px solid #221513;background:transparent;font-weight:600}
+#go{background:#221513;color:#fff;min-width:96px}
+@media(max-width:700px){#dock .in{grid-template-columns:auto minmax(0,1fr);gap:4px 16px}.ctl{grid-column:1/-1;margin-top:6px}.ctl{gap:6px}.ctl button,#go{flex:1 1 auto;min-width:0;padding-inline:6px;font-size:15px}}
+</style>
+<footer class="band"><div class="in"><p>Jeśli coś boli lub czujesz się źle, przerwij ćwiczenie i powiedz o tym trenerowi. Pamiętaj o piciu wody.</p></div></footer>
+<div id="dock" class="band" role="region" aria-label="Stoper" hidden><div class="in">
+<div id="time" class="cd" role="timer" aria-live="off">0:00</div>
+<div><div id="lab" class="cd" aria-live="polite"></div><div id="sub"></div></div>
+<div class="ctl"><button id="go">Start</button><button id="back">Cofnij</button><button id="next">Dalej</button><button id="end">Zamknij</button></div>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),yt=v=>'https://www.youtube.com/watch?v='+v,ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const NAME={run:'Trening tlenowy',str:'Trening siłowo-motoryczny',swim:'Trening pływacki',club:'Znicz trening',off:'Dzień wolny'};
+const SHORT={run:'Bieg',str:'Siła',swim:'Basen',club:'Klub',off:'Wolne'};
+const WD=['pon.','wt.','śr.','czw.','pt.','sob.','nd.'],WF=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'];
+
+// Słowniczek trenera
+const HOW={
+plank:['Opieramy się na przedramionach.','Utrzymujemy proste ciało.','Nie opuszczamy bioder.'],
+side:['Opieramy się na jednym przedramieniu.','Utrzymujemy biodra wysoko.','Pilnujemy prostej sylwetki.'],
+bug:['Leżymy na plecach.','Naprzemiennie opuszczamy przeciwną rękę i nogę.','Nie odrywamy dolnej części pleców od podłoża.'],
+bulg:['Jedna noga znajduje się z tyłu na podwyższeniu.','Drugą wykonujemy przysiad.','Utrzymujemy równowagę.'],
+jask:['Stajemy na jednej nodze.','Pochylamy tułów do przodu.','Drugą nogę unosimy do tyłu.','Pilnujemy równowagi.'],
+bar:['Zaczynamy z podciągniętej pozycji.','Powoli opuszczamy ciało.','Nie wykonujemy ruchu gwałtownie.'],
+lunge:['Robimy krok w bok.','Uginamy nogę, na którą przenosimy ciężar.','Wracamy do pozycji wyjściowej.'],
+pogo:['Wykonujemy krótkie, sprężyste podskoki.','Lądujemy lekko na stopach.','Utrzymujemy rytm.'],
+back:['Leżymy na brzuchu.','Delikatnie unosimy górną część tułowia.','Nie wykonujemy gwałtownych ruchów.'],
+hop:['Odbijamy się z jednej nogi.','Skaczemy do przodu.','Lądujemy stabilnie i bezpiecznie.'],
+box:['Wykonujemy obunóż skok na bezpieczną wysokość.','Lądujemy miękko, na obu stopach.','Pilnujemy stabilnej pozycji i kontroli ruchu.'],
+rope:['Skaczemy obunóż w równym rytmie.','Lądujemy lekko na przedniej części stóp.','Utrzymujemy wyprostowaną sylwetkę.','W razie potrzeby robimy krótkie przerwy.']};
+const VID={bug:'AIuf6LGHUJ8',bulg:'8spx4ufzGtI',jask:'ZXTskbLpY6U',push:'4pDaVSHZ0Vs',lunge:'xtl3BpCN7Tc',box:'xnxI_opTthU',pogo:'j0nl5dWuqN4'};
+// ćwiczenie: id, nazwa, dawka, t:[sekundy, serie, strony]
+const E=(id,n,d,t)=>({id,n,d,t,how:HOW[id],v:VID[id]&&yt(VID[id])});
+const S1=[E('plank','Deska przodem','3 × 45 sekund',[45,3]),E('side','Deska bokiem','3 × 45 sekund na stronę',[45,3,1]),E('bug','Dead bug','3 × 10 na nogę'),E('bulg','Przysiad bułgarski','3 × ok. 10 na nogę'),E('jask','Jaskółka – martwy ciąg na jednej nodze','3 × ok. 10 na nogę'),E('push','Pompki','3 serie'),E('bar','Opuszczanie na drążku','4 × ok. 5'),E('lunge','Wykroki boczne','3 × 10 na nogę'),E('box','Skoki obunóż na podest','3 × 5'),E('pogo','Pogo jumps','3 × 10 sekund',[10,3])];
+const S2=[E('plank','Deska przodem','3 × 1 minuta',[60,3]),E('side','Deska bokiem','3 × 1 minuta na stronę',[60,3,1]),{...E('back','Wyprosty grzbietu w leżeniu','3 × 12'),v:'https://www.youtube.com/shorts/nsmDz5JPBs8'},E('bug','Dead bug','3 × 15 na nogę'),E('bulg','Przysiad bułgarski','3 × ok. 10 na nogę'),E('jask','Jaskółka – martwy ciąg na jednej nodze','3 × ok. 10 na nogę'),E('push','Pompki','3 serie'),E('bar','Opuszczanie na drążku','4 × ok. 5'),E('lunge','Wykroki boczne','3 × 12 na nogę'),E('box','Skoki obunóż na podest','3 × 5'),E('pogo','Pogo jumps','3 × 15 sekund',[15,3]),E('hop','Skok w dal na jednej nodze','3 serie na każdą nogę')];
+const rope=E('rope','Skakanka','10 minut',[600,1]),rope22={...rope,d:'10 minut, skoki obunóż, z przerwami'};
+const gen15=E('gen','Rozgrzewka ogólna','15 minut',[900,1]),gen=E('gen','Rozgrzewka ogólna','');
+const LK=(v,s)=>({id:'lk',n:'Life Kinetik',d:'ćwiczenia koordynacyjne',v:yt(v),s});
+const NOLINK='W planie na ten dzień nie ma linku. To film z 27 grudnia i 2 stycznia.';
+const eye={id:'eye',n:'Ćwiczenia oko–ręka z filmu',d:'każde po 20 powtórzeń',v:yt('-F0KpOImNug'),how:['Wykonujemy dokładnie, z zachowaniem prawidłowej techniki.','Nie wykonujemy ruchów na siłę ani w pośpiechu.','Dbamy o koncentrację i kontrolę ruchu.']};
+const crawl={id:'crawl',n:'Pływanie kraulem',d:'40–50 długości basenu',open:1,how:['Pływamy równym, kontrolowanym tempem.','Po każdych 100 metrach przepłyniętych robimy przerwę do 30 sekund.','Skupiamy się na prawidłowej technice kraula i spokojnym oddechu.','Nie ścigamy się między sobą.']};
+// bieg: bloki "HR-minuty", po każdym 1 min marszu
+const R=s=>s.split('/').map(b=>b.trim().split(' ').map(x=>x.split('-').map(Number)));
+const RA=R('130-3 140-2 150-1/135-3 145-2 155-2/135-3 150-3/135-3 145-2 150-1/135-3 145-2 155-2');
+const RB=R('135-2 145-2 150-2/140-3 150-2 160-2/130-2 140-3 155-2/135-3 145-2 150-2/140-3 150-2 160-2');
+const RC=R('135-2 145-3 155-2/140-3 150-3 160-3/130-3 140-3 155-3/135-3 145-2 150-2/140-3 150-2 160-2');
+const RD=R('130-3 140-3 155-3/140-3 150-3 160-2/130-3 140-3 155-2/135-3 145-3 150-2/140-3 150-3 160-2');
+const swim={k:'swim',g:'Rozwijanie wytrzymałości i poprawa wydolności organizmu.',w:[rope,gen],m:[crawl]},off={k:'off',g:'Odpoczynek i regeneracja.'};
+const DAYS=[
+{k:'run',g:'Poprawa kondycji i wytrzymałości.',w:[rope,gen15],r:RA},
+{k:'str',g:'Wzmocnienie mięśni, poprawa równowagi, stabilizacji i siły nóg.',w:[LK('bmD-JJgShrM'),rope22],m:S1},
+{k:'run',g:'Rozwijanie wytrzymałości i kondycji.',w:[LK('PCZmfeAythA'),rope,gen15],r:RA},
+off,off,swim,
+{k:'str',w:[LK('PCZmfeAythA'),rope],m:S1},
+{k:'run',g:'Rozwijanie wytrzymałości.',w:[rope,gen],r:RB},
+{k:'str',w:[LK('PCZmfeAythA',NOLINK),rope],m:S1},
+{k:'run',g:'Poprawa kondycji.',w:[rope,gen],r:RC},
+off,swim,
+{k:'str',w:[LK('PCZmfeAythA'),rope],m:S2},
+{k:'run',g:'Poprawa wytrzymałości, kondycji i koordynacji wzrokowo-ruchowej.',w:[rope,gen],e:1,r:RD},
+{k:'str',w:[LK('PCZmfeAythA',NOLINK),rope],e:1,m:S2},
+{k:'run',g:'Rozwijanie wytrzymałości i poprawa koordynacji wzrokowo-ruchowej.',w:[rope,gen],e:1,r:RD},
+{k:'off',g:'Odpoczynek i regeneracja. Nie wykonujemy obowiązkowego treningu. Możliwa jest jedynie lekka, opcjonalna aktywność koordynacyjna, jeśli zawodnik jest wypoczęty.'},
+{k:'club',g:'Trening zgodnie z ustaleniami trenera.',w:[rope,gen],e:1,m:[{id:'club',n:'Trening Znicza',d:'według trenera'}],mt:'Trening klubowy'}];
+const RULES=`<h2 class="big">Zasady</h2><div class="rules2">
+<section><h3>Ważne zasady</h3><ol><li>Każdy trening rozpoczynamy od rozgrzewki.</li><li>Skakanka jest stałym elementem rozgrzewki każdego treningu.</li><li>Ćwiczenia wykonujemy dokładnie, bez pośpiechu.</li><li>Nie ścigamy się w liczbie powtórzeń.</li><li>Najważniejsza jest technika, a nie ciężar.</li><li>Odpoczywamy między seriami.</li><li>Pamiętamy o piciu wody.</li><li>Jeśli coś boli lub czujemy się źle, przerywamy ćwiczenie i informujemy trenera.</li></ol></section>
+<section><h3>Nad czym pracujemy</h3><ul><li>poprawa wytrzymałości i kondycji</li><li>rozwój siły całego ciała</li><li>poprawa szybkości i dynamiki</li><li>koordynacja ruchowa i równowaga</li><li>stabilizacja tułowia</li><li>koordynacja oko–ręka</li><li>prawidłowa technika wykonywania ćwiczeń</li></ul></section>
+<section><h3>Co oznacza HR?</h3><p>HR to tętno, czyli liczba uderzeń serca na minutę. 130 HR to 130 uderzeń na minutę.</p><p style="margin-top:8px">Wartości tętna są elementem planu trenera. Nie są uniwersalnymi normami dla każdego zawodnika. Intensywność należy dostosować indywidualnie do wieku, poziomu wytrenowania i samopoczucia.</p></section>
+<section><h3>Basen</h3><ul><li>Pływamy kraulem, 40–50 długości basenu.</li><li>Po każdych 100 metrach robimy przerwę do 30 sekund.</li><li>Dbamy o prawidłową technikę i spokojny oddech.</li><li>Nie ścigamy się między sobą.</li><li>Trening odbywa się pod nadzorem i z uwzględnieniem umiejętności pływackich zawodników.</li></ul></section>
+<section><h3>Ćwiczenia oko–ręka</h3><ul><li>Wykonujemy je zgodnie z filmem instruktażowym, każde po 20 powtórzeń.</li><li>Skupiamy się na dokładności i prawidłowej technice.</li><li>Nie wykonujemy ruchów na siłę ani w pośpiechu.</li><li>Dbamy o koncentrację i kontrolę ruchu.</li></ul></section>
+<section><h3>Pamiętaj!</h3><p>Nie trenujemy po to, żeby za wszelką cenę zrobić jak najwięcej powtórzeń. Trenujemy po to, żeby:</p><ul><li>być coraz sprawniejszym,</li><li>poprawiać swoją kondycję,</li><li>rozwijać siłę i szybkość,</li><li>doskonalić technikę,</li><li>rozwijać koordynację i refleks,</li><li>być lepszym zawodnikiem każdego dnia.</li></ul></section></div>`;
+
+const KEY='znicz2014-plan-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+done={...done,...(window.claude?.hot?.data?.done||{})};
+window.claude?.hot?.snapshot?.(()=>({done}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const N=DAYS.length,date=i=>i<11?`${21+i} grudnia`:`${i-10} stycznia`,key=(i,id)=>`${i<11?'12-'+(21+i):'01-0'+(i-10)}:${id}`;
+const items=i=>{const d=DAYS[i];return[...(d.w||[]),...(d.e?[eye]:[]),...(d.r||[]).map((b,k)=>({id:'blok'+(k+1)})),...(d.m||[])].map(x=>x.id)};
+const count=i=>{const a=items(i);return[a.filter(x=>done[key(i,x)]).length,a.length]};
+const today=()=>{const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2026,11,21))/864e5)};
+let cur=Math.min(N-1,Math.max(0,today())),T=null;
+
+function cal(){
+ const t=today();
+ $('cal').innerHTML=DAYS.map((d,i)=>{const[a,b]=count(i),f=b&&a===b;return`<button role="tab" id="tab${i}" data-i="${i}" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}" class="${d.k}${i===t?' now':''}${f?' done':''}" aria-label="${WF[i%7]}, ${date(i)}: ${NAME[d.k]}${i===t?', dzisiaj':''}${f?', zrobione':''}"><span>${WD[i%7]}</span><b>${i<11?21+i:i-10}</b><span class="k">${ic(d.k)}${SHORT[d.k]}</span><i>${ic('ok')}</i></button>`}).join('')+`<button role="tab" id="tab${N}" data-i="${N}" class="rules" aria-selected="${cur===N}" tabindex="${cur===N?0:-1}">Zasady</button>`;
+}
+function row(x){const k=key(cur,x.id),on=done[k];
+ return`<div class="row${on?' ok':''}"><input type="checkbox" id="${k}"${on?' checked':''}><div><label for="${k}">${x.n}</label>${x.d?`<span class="dose">${x.d}</span>`:''}</div><div class="act">${x.t?`<button class="btn" data-t="${x.id}">${ic('clock')}Stoper</button>`:''}${x.v?`<a class="btn" href="${x.v}" target="_blank" rel="noopener">${ic('play')}Film</a>`:''}</div>${x.s?`<p class="src">${x.s}</p>`:''}${x.how?`<details class="how"${x.open?' open':''}><summary>Jak wykonać</summary><ul>${x.how.map(h=>`<li>${h}</li>`).join('')}</ul></details>`:''}</div>`}
+const flat=r=>r.flatMap((b,k)=>[...b.map(([h,m])=>({h,m,b:k})),{h:0,m:1,b:k}]);
+function runHtml(r){const f=flat(r),sum=f.reduce((a,s)=>a+s.m,0);
+ return`<div class="runtop"><h3>Bieg, razem ${sum} minut</h3><button class="btn main" data-run="0">${ic('clock')}Stoper biegu</button></div><div class="prof" role="img" aria-label="Profil biegu: ${r.length} bloków rosnącego tętna, po każdym minuta marszu">${f.map((s,i)=>`<div id="s${i}" class="${s.h?'':'w'}" style="flex:${s.m} 1 0;height:${s.h?30+(s.h-130)*2.2:12}%"></div>`).join('')}</div>`+
+ r.map((b,n)=>{const k=key(cur,'blok'+(n+1)),on=done[k];return`<div class="row${on?' ok':''}"><input type="checkbox" id="${k}"${on?' checked':''}><div><label for="${k}">Blok ${n+1}</label><div class="seg">${b.map(([h,m])=>`<span><b>${h} HR</b> ${m} min</span>`).join('')}<span class="dose">marsz 1 min</span></div></div><div class="act">${n?`<button class="btn" data-run="${n}">${ic('clock')}Od bloku ${n+1}</button>`:''}</div></div>`}).join('')+
+ `<div class="note"><p>Wartości tętna są elementem planu trenera, a nie normą dla każdego. Intensywność dostosowujemy do wieku, poziomu wytrenowania i samopoczucia.</p></div>`}
+function view(){
+ const v=$('view');v.setAttribute('aria-labelledby','tab'+cur);
+ if(cur===N){v.className='in';v.innerHTML=RULES;return}
+ const d=DAYS[cur];v.className='in '+d.k;
+ let h='';
+ if(d.w)h+='<h3>Rozgrzewka</h3>'+d.w.map(row).join('');
+ if(d.e)h+='<h3>Koordynacja oko–ręka</h3>'+row(eye);
+ if(d.r)h+=runHtml(d.r);
+ if(d.m)h+=`<h3>${d.mt||(d.k==='str'?'Ćwiczenia główne':'Trening główny')}</h3>`+d.m.map(row).join('');
+ if(d.k==='str')h+='<div class="note"><h3>Ważne przy ćwiczeniach</h3><ul><li>Przy przysiadzie bułgarskim i jaskółce najpierw opanowujemy prawidłową technikę.</li><li>Obciążenie jest opcjonalne i dobierane indywidualnie przez trenera.</li><li>Opuszczanie na drążku wykonujemy powoli i pod kontrolą.</li><li>Skoki na podest wykonujemy tylko na bezpiecznej wysokości, z odpowiednim lądowaniem.</li></ul></div>';
+ if(d.k==='swim')h+='<div class="note"><h3>Ważne na basenie</h3><ul><li>Trening odbywa się pod nadzorem osoby odpowiedzialnej za bezpieczeństwo na basenie.</li><li>Liczbę długości dostosowujemy do umiejętności i samopoczucia zawodników.</li></ul></div>';
+ v.innerHTML=`<div class="day"><div class="head"><p>${WF[cur%7]}, ${date(cur)}${cur===today()?', dzisiaj':''}</p><h2>${NAME[d.k]}${d.e&&d.k!=='club'?' + oko–ręka':''}</h2>${d.g?`<p>${d.g}</p>`:''}${h?'<p class="prog" id="pt" aria-live="polite"></p><div class="bar"><div id="pb"></div></div>':''}<div class="nav">${cur?'<button class="btn" data-go="-1">Poprzedni</button>':''}${cur<N-1?'<button class="btn" data-go="1">Następny dzień</button>':''}</div></div><section>${h}</section></div>`;
+ prog();mark();
+}
+function prog(){if(!$('pt'))return;const[a,b]=count(cur);$('pt').textContent=a===b?'Trening zrobiony!':`Zrobione ${a} z ${b}`;$('pb').style.width=a/b*100+'%'}
+function tick(day,id,on){const k=key(day,id);if(on)done[k]=1;else delete done[k];save();const f=document.activeElement?.id;cal();if(f?.startsWith('tab'))$(f)?.focus();const e=$(k);if(e){e.checked=!!on;e.closest('.row').classList.toggle('ok',!!on)}if(day===cur)prog()}
+function go(i,focus){cur=i;cal();view();if(focus)$('tab'+i).focus({preventScroll:true})}
+
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,1)});
+$('cal').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1,ArrowDown:7,ArrowUp:-7}[e.key];if(!s)return;e.preventDefault();go(Math.min(N,Math.max(0,cur+s)),1)});
+$('view').addEventListener('change',e=>{if(e.target.type==='checkbox')tick(cur,e.target.id.split(':')[1],e.target.checked)});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){go(cur+ +b.dataset.go);scrollTo({top:0});$('tab'+cur).focus({preventScroll:true})}
+ if(b.dataset.t)exTimer([...DAYS[cur].w,...(DAYS[cur].m||[])].find(x=>x.id===b.dataset.t));
+ if(b.dataset.run)runTimer(+b.dataset.run)});
+
+// Stoper: lista kroków; auto=1 przechodzi dalej sam, bez auto czeka na Start
+let ac,lock;
+function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}}
+function beep(f,n=1){if(!ac)return;try{for(let j=0;j<n;j++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+j*.28;o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)}}catch(e){}}
+async function awake(on){try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){lock.release();lock=null}}catch(e){lock=null}}
+function exTimer(x){const[s,n,two]=x.t,st=[];
+ for(let k=1;k<=n;k++)for(const side of two?['pierwsza strona','druga strona']:['']){
+  const sub=[n>1?`Seria ${k} z ${n}`:'',side].filter(Boolean).join(', ')||x.d;
+  if(s<=60)st.push({l:'Przygotuj się',sub:`${x.n}. ${sub}`,s:5,auto:1});
+  st.push({l:x.n,sub,s})}
+ begin(st,cur,()=>tick(T.day,x.id,1))}
+function runTimer(from){const f=flat(DAYS[cur].r),a=f.findIndex(s=>s.b===from),day=cur;
+ const name=s=>s?(s.h?s.h+' HR':'marsz'):'koniec';
+ begin(f.slice(a).map((s,j)=>({l:s.h?`${s.h} HR`:'Marsz',sub:`Blok ${s.b+1} z ${DAYS[cur].r.length}. Potem: ${name(f[a+j+1])}`,s:s.m*60,auto:1,seg:a+j,end:s.h?0:()=>tick(day,'blok'+(s.b+1),1)})),cur)}
+function begin(st,day,fin){audio();T={st,day,fin,i:0,left:st[0].s*1e3,on:0};$('dock').hidden=false;document.body.classList.add('t');play();$('go').focus({preventScroll:true})}
+function play(){audio();if(T.over){T.over=0;T.i=0;T.left=T.st[0].s*1e3}T.on=1;T.at=Date.now()+T.left;T.last=99;awake(1);draw()}
+function pause(){T.left=Math.max(0,T.at-Date.now());T.on=0;awake(0);draw()}
+function jump(i){const on=T.on;T.over=0;T.i=Math.max(0,Math.min(T.st.length-1,i));T.left=T.st[T.i].s*1e3;if(on)T.at=Date.now()+T.left;T.last=99;draw()}
+function step(){if(!T||!T.on)return;
+ while(T.on&&Date.now()>=T.at){const s=T.st[T.i];s.end&&s.end();
+  if(T.i===T.st.length-1){T.on=0;T.over=1;T.left=0;beep(990,3);awake(0);T.fin&&T.fin();break}
+  T.i++;T.left=T.st[T.i].s*1e3;T.last=99;
+  if(s.auto){T.at+=T.left;beep(880,T.st[T.i].l==='Marsz'?2:1)}else{T.on=0;beep(990,2);awake(0)}}
+ draw()}
+function draw(){const s=T.st[T.i],ms=T.on?T.at-Date.now():T.left,sec=Math.max(0,Math.ceil(ms/1e3));
+ if(T.on&&sec<=3&&sec>0&&sec<T.last){beep(560)}T.last=sec;
+ $('time').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+ const wait=!T.on&&!T.over&&T.i>0&&!T.st[T.i-1].auto&&T.left===s.s*1e3;
+ const l=T.over?'Gotowe!':wait?(s.sub.endsWith('druga strona')?'Zmień stronę':'Odpocznij'):s.l,b=T.over?'Brawo, odhaczone na liście.':wait?`${s.sub}. Naciśnij Start, gdy będziesz gotowy.`:s.sub;
+ if($('lab').textContent!==l)$('lab').textContent=l;if($('sub').textContent!==b)$('sub').textContent=b;
+ $('go').textContent=T.on?'Pauza':T.over?'Jeszcze raz':'Start';mark()}
+function mark(){document.querySelectorAll('.prof .cur').forEach(e=>e.classList.remove('cur'));if(T&&!T.over&&T.day===cur&&T.st[T.i].seg!=null)$('s'+T.st[T.i].seg)?.classList.add('cur')}
+$('go').onclick=()=>T.on?pause():play();$('back').onclick=()=>{const s=T.st[T.i],l=T.on?T.at-Date.now():T.left;jump(s.s*1e3-l>3000?T.i:T.i-1)};
+$('next').onclick=()=>{if(T.i<T.st.length-1)jump(T.i+1)};
+$('end').onclick=()=>{T=null;$('dock').hidden=true;document.body.classList.remove('t');awake(0);mark()};
+setInterval(step,200);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){step();if(T?.on)awake(1);cal()}});
+cal();view();
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
